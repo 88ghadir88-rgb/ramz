@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<!-- رمز / تدوير: نموذج ببيانات خيالية. سجل استخدام الذكاء الاصطناعي: أُنشئ هذا الملف بمساعدة Claude (التصميم والشيفرة والبيانات التجريبية). -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رمز / تدوير — غرفة العمليات</title>
+<style>
+:root{--desk:#0D0E11;--paper:#F4F1EA;--ink:#141519;--red:#D91E2A;--line:#343741;--disp:"Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;--mono:"Courier New",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"SF Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.7;color:var(--paper);min-height:100vh;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E"),linear-gradient(#ffffff08 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/34px 34px,radial-gradient(ellipse at 50% 0,#252833,#0D0E11 70%) #0D0E11}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top);z-index:8;margin:10px;background:#08090bf2;border:1px solid var(--line);box-shadow:0 12px 30px #0009}
+.top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:8px 16px}
+.brand{font:700 26px var(--disp)}
+#clock,.id{font:700 13px var(--mono);letter-spacing:1px;direction:ltr;unicode-bidi:isolate}
+.tools,.seg,.bar,.slots{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg button{background:none;border:1px solid var(--line);padding:3px 12px}
+.seg [aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+header select{background:#08090b;border:1px solid var(--line)}
+.tick{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;font-weight:700;padding:2px}
+.tick span{display:inline-block;width:100%;animation:run 22s linear infinite}
+@keyframes run{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+nav{display:flex;gap:4px;overflow-x:auto;padding:14px 22px 0;border-bottom:3px solid var(--paper)}
+nav button{flex:none;background:#2b2e37;border:0;padding:8px 18px 6px;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%)}
+nav [aria-current=page]{background:var(--paper);color:var(--ink);font-weight:700}
+main{max-width:1280px;margin:auto;padding:24px 18px 70px}
+h1{font:700 clamp(34px,7vw,68px)/1.25 var(--disp)}
+h2{font:700 21px var(--disp);margin:18px 0 10px}
+.sub{color:#b9bcc6;margin-bottom:22px}
+.p,.file,.row,.empty,dialog,.next{background:var(--paper);color:var(--ink);border:1px solid #bdb8ab;box-shadow:0 10px 24px #0008}
+.p,.file{position:relative;padding:18px}
+.p:before,.file:before{content:"";position:absolute;top:-9px;left:50%;width:72px;height:18px;margin-left:-36px;background:#D91E2Ad9;transform:rotate(-2deg)}
+.board{position:relative;display:grid;grid-template-columns:1fr 1.7fr 1fr;grid-template-areas:"a case b" "a who c";gap:46px;align-items:start}
+.board>.p{z-index:1;min-width:0}
+#strings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#strings path{fill:none;stroke:var(--red);stroke-width:2}
+#strings circle{fill:var(--red);stroke:#fff;stroke-width:2}
+.case{grid-area:case;border-top:6px double var(--ink)!important}
+.case h3{font:700 clamp(30px,4.5vw,52px)/1.3 var(--disp)}
+.stamp{display:inline-block;border:4px double var(--red);color:#b3141f;font:700 24px var(--disp);padding:0 16px;transform:rotate(-7deg);float:left}
+.ph{aspect-ratio:16/7;margin:12px 0;border:1px solid var(--ink);background:radial-gradient(circle,#141519 1.3px,transparent 1.8px) 0 0/6px 6px,linear-gradient(150deg,#F4F1EA,#666a73)}
+figcaption{font-size:12px}
+mark{background:linear-gradient(transparent 55%,#D91E2A66 55%);color:inherit}
+.tape{display:flex;gap:6px;overflow-x:auto;padding:16px 8px;background:#d9d3c2;color:var(--ink);border-block:8px dashed var(--desk);outline:8px solid #d9d3c2;margin:26px 8px}
+.tape div{flex:1 0 190px;border-inline-start:3px solid var(--red);padding:0 10px}
+.tape b{font:700 24px var(--mono);display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:30px 22px;margin-top:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;margin-bottom:10px}
+.tag{border:2px solid currentColor;padding:0 9px;font-size:13px;font-weight:700;display:inline-block;transform:rotate(-3deg)}
+.tag.u{color:#b3141f}.tag.p{border-style:dashed}.tag.d{background:var(--ink);color:#fff}
+.btn{background:var(--ink);color:#fff;border:1px solid var(--ink);padding:6px 16px}
+.btn.o{background:var(--paper);color:var(--ink)}
+.bar{margin-bottom:14px}
+input,select,textarea{background:#fff;color:var(--ink);border:1px solid #77787e;padding:8px 10px;max-width:100%}
+header select{color:var(--paper)}
+.slots{margin-bottom:16px}
+.slots button{background:var(--paper);color:var(--ink);border:1px solid #77787e;padding:7px 14px}
+.slots [aria-pressed=true]{background:var(--red);color:#fff}
+.slots button:disabled{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+label{display:block;margin-bottom:12px;font-weight:700}
+label>input,label>select{display:block;width:100%;font-weight:400}
+.bad input,.bad select{border:2px solid var(--red)}
+.err{display:block;color:#a8121d;background:#fbe3e3;border-inline-start:4px solid var(--red);padding:2px 8px;font-size:13px}
+.next{padding:24px}.next b{display:block;font:700 52px var(--mono);direction:ltr;text-align:right}
+.empty{text-align:center;padding:60px 16px;margin:24px 0;border:2px dashed #55565c}
+.empty p{font:700 26px var(--disp);margin-bottom:14px}
+.scan{position:relative;overflow:hidden;border:1px solid var(--line);padding:30px;min-height:360px}
+.scan i{display:block;height:16px;background:#2b2e37;margin-bottom:24px}
+.scan:after{content:"";position:absolute;inset-inline:0;top:0;height:3px;background:var(--red);box-shadow:0 0 18px 4px #D91E2A88;animation:scan 1.8s linear infinite}
+@keyframes scan{to{top:100%}}
+dialog{margin:auto;width:min(420px,92vw);padding:22px;border-top:8px solid var(--red)}
+dialog::backdrop{background:#000c}
+#toast{position:fixed;bottom:20px;inset-inline-end:16px;background:var(--red);color:#fff;padding:9px 16px;z-index:9}#toast:empty{display:none}
+@media(max-width:900px){.board{grid-template-columns:1fr;grid-template-areas:"case" "who" "a" "b" "c";gap:28px}#strings{display:none}header{position:static}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><div class="brand">رمز / تدوير</div><time id="clock"></time>
+<div class="tools">
+<div class="seg" role="group" aria-label="وضع الدور"><button data-act="role" data-v="admin">فريق الإدارة</button><button data-act="role" data-v="adv">المستشار</button></div>
+<select id="demo" aria-label="معاينة الحالات"><option value="">الحالة: عادية</option><option value="load">معاينة التحميل</option><option value="empty">معاينة الفراغ</option><option value="error">معاينة الخطأ</option></select>
+</div></div>
+<div class="tick"><span id="ticker"></span></div>
+</header>
+<nav id="nav" aria-label="ملفات الأقسام"></nav>
+<main id="main"></main>
+<dialog id="dlg">
+<h2 style="margin-top:0">إضافة مستشار</h2>
+<form id="advForm" novalidate>
+<label>الاسم<input name="n"></label>
+<label>التخصص<input name="s"></label>
+<label>البريد الداخلي<input name="e" type="email" dir="ltr"></label>
+<button class="btn">حفظ المستشار</button>
+<button type="button" class="btn o" data-act="close">إلغاء</button>
+</form>
+</dialog>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+const now=new Date(),today=iso(now),ME='سهم الراوي';
+const later=m=>new Date(+now+m*6e4);
+const SL=['09:00','10:30','12:00','13:30','15:00','16:30','18:00'];
+let advisors=[{n:ME,s:'استراتيجية المحتوى',id:42},{n:'غيم السالم',s:'العلاقات الإعلامية',id:57},{n:'ندى الفلكي',s:'إدارة الأزمات',id:63}];
+let books=[[35,'مؤسسة المنارة',ME,'مؤكد'],[150,'شركة الأفق الأزرق',ME,'معلق'],[260,'مبادرة سطر',ME,'مؤكد'],[80,'دار الموج',advisors[1].n,'مؤكد'],[-90,'متجر النجمة',ME,'مكتمل'],[1500,'جمعية المرسى',advisors[2].n,'معلق']].map((b,i)=>({id:1041+i,d:iso(later(b[0])),t:hm(later(b[0])),c:b[1],a:b[2],s:b[3]}));
+let urgent=['تعارض في موعد دار الموج','قسيمة منتهية ما زالت مفعلة','تقييم جلسة متأخر يومين'];
+let groups={'جودة الجلسة':[['وضوح التوصيات',30],['الالتزام بالوقت',20],['ملاءمة الحلول',30]],'تجهيز الملف':[['اكتمال بيانات الملف',50],['تلخيص الخلفية',30]]};
+let vouchers=[['MANARA-10','10%',12,true],['SATR-25','25%',3,true],['MARSA-15','15%',0,false]];
+let news=[[today,'اعتماد نموذج التقييم الجديد','يبدأ العمل به من جلسات الأسبوع القادم.'],[iso(later(-2880)),'تحديث ساعات الحجز','أضيفت فترة مسائية الساعة 18:00.']];
+let role='admin',view='dash',q='',st='',grp='جودة الجلسة',pick={d:today,t:'',a:ME},errs={},who=ME;
+const ADMIN=[['dash','لوحة التحقيق'],['book','الحجوزات'],['sched','الجدولة'],['team','المستشارين'],['eval','التقييم'],['pack','الباقات'],['news','التقارير'],['mine','لوحة المستشار']];
+const ADV=['mine','book','sched','eval','news'];
+const head=(t,s)=>`<h1>${t}</h1><p class="sub">${s}</p>`;
+const tag=s=>`<span class="tag ${s=='معلق'?'p':s=='مكتمل'?'d':s=='عاجل'?'u':''}">${s}</span>`;
+const empty=(t,b,a,v='')=>`<div class="empty"><p>المكتب خالٍ</p><div>${t}</div><br><button class="btn" data-act="${a}" data-v="${v}">${b}</button></div>`;
+const todays=()=>books.filter(b=>b.d==today&&(role=='admin'||b.a==ME)).sort((a,b)=>a.t.localeCompare(b.t));
+const line=b=>`<div class="row"><span><b>${b.t}</b> — ${esc(b.c)}<br><small>${esc(b.a)}، ملف #${b.id}</small></span>${tag(b.s)}</div>`;
+const opts=(l,v)=>l.map(x=>`<option ${x==v?'selected':''}>${esc(x)}</option>`).join('');
+const field=(k,l,h)=>`<label class="${errs[k]?'bad':''}">${l}${h}${errs[k]?`<span class="err" role="alert">${errs[k]}</span>`:''}</label>`;
+const V={
+dash(){const a=advisors.find(x=>x.n==who)||advisors[0],mineB=books.filter(b=>b.a==a.n),t=todays(),
+c=mineB.find(b=>b.d==today&&new Date(b.d+'T'+b.t)>Date.now()-36e5)||mineB[0],ms=c?new Date(c.d+'T'+c.t)-Date.now():0,
+s=!c?'':c.s=='مكتمل'?'مكتمل':c.s=='معلق'?'عاجل':c.s=='مؤكد'&&ms<=0&&ms>-36e5?'مباشر':c.s;
+return head('لوحة التحقيق','اختر مستشاراً لتتبع خيوط ملفه')+`<div class="slots">${advisors.map(x=>`<button data-act="who" data-v="${esc(x.n)}" aria-pressed="${x==a}">${esc(x.n)}</button>`).join('')}</div>
+<div class="board"><svg id="strings" aria-hidden="true"></svg>
+<article class="p case">${c?`<span class="stamp">${s}</span><span class="id">CASE-${c.id}</span><h3>${esc(c.c)}</h3><p><mark>ملف الأولوية</mark> ${c.d==today?'اليوم':c.d}، الساعة ${c.t}</p><figure><div class="ph" role="img" aria-label="صورة الملف"></div><figcaption>ملف #${c.id}</figcaption></figure>${c.s=='معلق'?`<button class="btn" data-act="set" data-v="${c.id}:مؤكد">تأكيد الجلسة</button>`:c.s=='مؤكد'?`<button class="btn" data-act="set" data-v="${c.id}:مكتمل">إنهاء الجلسة</button>`:''}`:`<h3>لا يوجد ملف نشط</h3><button class="btn" data-act="bookwith" data-v="${esc(a.n)}">حجز موعد</button>`}</article>
+<div class="p" data-pin style="grid-area:a"><h2>الحجوزات</h2>${mineB.map(b=>`<p><span class="id">CASE-${b.id}</span><br>${esc(b.c)} ${tag(b.s)}</p>`).join('')||'<p>لا حجوزات بعد.</p>'}<button class="btn o" data-act="go" data-v="book">كل الملفات</button></div>
+<div class="p" id="who" style="grid-area:who"><span class="id">ADV-0${a.id}</span><h2>${esc(a.n)}</h2><p>${esc(a.s)}. جلسات الفريق اليوم: ${t.length}</p></div>
+<div class="p" data-pin style="grid-area:b"><h2>التقييم</h2>${Object.entries(groups).map(([g,l])=>`<p>${g}: <mark>${l.reduce((n,x)=>n+x[1],0)} / 100</mark></p>`).join('')}<button class="btn o" data-act="go" data-v="eval">فتح النماذج</button></div>
+<div class="p" data-pin style="grid-area:c"><h2>التنبيهات</h2>${urgent.map((u,i)=>`<p>${u}<br><button class="btn o" data-act="solve" data-v="${i}">تمت المعالجة</button></p>`).join('')||'<p>لا تنبيهات.</p>'}</div></div><h2>شريط اليوم</h2>${tape(t)}`},
+mine(){const l=todays().filter(b=>b.a==ME);return head('وش عندي اليوم؟','مكتب '+ME)+(l.length?`<div class="next"><div id="nx"></div></div>${tape(l)}`:empty('لا توجد مواعيد لك اليوم.','جدولة موعد','go','sched'))},
+book(){return head('الحجوزات والمواعيد',role=='adv'?'مواعيدك فقط':'كل المواعيد')+`<div class="bar"><input id="q" placeholder="ابحث بالعميل أو المستشار أو رقم الملف" value="${esc(q)}" size="34" aria-label="بحث"><select id="st" aria-label="الحالة"><option value="">كل الحالات</option>${opts(['مؤكد','معلق','مكتمل','ملغى'],st)}</select></div><div id="res">${rows()}</div>`},
+sched(){const days=[...Array(7)].map((_,i)=>later(i*1440));const taken=t=>books.some(b=>b.a==pick.a&&b.d==pick.d&&b.t==t&&b.s!='ملغى')||new Date(pick.d+'T'+t)<new Date();
+return head('جدولة حجز','اختر المستشار واليوم والوقت ثم أكمل البيانات')+`<div class="two"><section>${role=='admin'?`<label>المستشار<select id="pa">${opts(advisors.map(a=>a.n),pick.a)}</select></label>`:''}<h2>اليوم</h2><div class="slots">${days.map(d=>`<button data-act="day" data-v="${iso(d)}" aria-pressed="${pick.d==iso(d)}">${d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{weekday:'short',day:'numeric'})}</button>`).join('')}</div><h2>الوقت</h2><div class="slots">${SL.map(t=>`<button data-act="slot" data-v="${t}" aria-pressed="${pick.t==t}" ${taken(t)?'disabled':''}>${t}</button>`).join('')}</div>${SL.every(taken)?empty('لا توجد أوقات متاحة في هذا اليوم.','اليوم التالي','day',iso(new Date(+new Date(pick.d+'T12:00')+864e5))):''}${errs.t?`<span class="err" role="alert">${errs.t}</span>`:''}</section><form id="bookForm" novalidate class="file">${field('c','اسم الجهة','<input name="c">')}${field('k','نوع الاستشارة',`<select name="k"><option value="">اختر النوع</option>${opts(['خطة محتوى','تغطية إعلامية','إدارة أزمة'])}</select>`)}<button class="btn">تأكيد الحجز</button></form></div>`},
+team(){return head('الاستشاريين','ملفات الفريق')+`<div class="bar"><button class="btn" data-act="add">إضافة مستشار</button></div><div class="grid">${advisors.map(a=>`<article class="file"><figure><div class="ph" role="img" aria-label="صورة المستشار"></div><figcaption>ملف #0${a.id}</figcaption></figure><h2 style="margin:0">${esc(a.n)}</h2><p>${esc(a.s)}</p><button class="btn o" data-act="bookwith" data-v="${esc(a.n)}">حجز موعد</button></article>`).join('')}</div>`},
+eval(){const l=groups[grp],sum=l.reduce((s,x)=>s+x[1],0);return head('التقييم ومجموعات الأسئلة','الدرجة المستهدفة لكل مجموعة 100')+`<div class="slots">${Object.keys(groups).map(g=>`<button data-act="grp" data-v="${g}" aria-pressed="${g==grp}">${g}</button>`).join('')}</div>${l.length?l.map((x,i)=>`<div class="row"><span style="flex:1">${esc(x[0])}</span><input type="number" min="0" max="100" value="${x[1]}" data-mark="${i}" aria-label="درجة السؤال" style="width:80px"><button class="btn o" data-act="delq" data-v="${i}">حذف</button></div>`).join(''):empty('لا توجد أسئلة في هذه المجموعة.','إضافة سؤال','focus','nq')}<div class="row"><b>المجموع: <span id="sum">${sum}</span> / 100</b></div><form id="qForm" class="bar"><input id="nq" name="t" placeholder="نص السؤال الجديد" required><input name="m" type="number" min="1" max="100" value="10" required aria-label="الدرجة" style="width:80px"><button class="btn">إضافة سؤال</button></form>`},
+pack(){return head('الباقات والقسائم','العروض الحالية')+`<div class="grid">${[['باقة نبذة','جلسة واحدة','450'],['باقة ملف','4 جلسات ومتابعة','1600'],['باقة تحقيق','10 جلسات وتقرير','3500']].map(p=>`<article class="file"><h2 style="margin:0">${p[0]}</h2><p>${p[1]}</p><b>${p[2]} ريال</b></article>`).join('')}</div><h2>القسائم</h2><div class="bar"><button class="btn" data-act="mkv">إنشاء قسيمة 10%</button></div><div class="grid">${vouchers.map((v,i)=>`<article class="file"><span class="id">${v[0]}</span><h2>خصم ${v[1]}</h2><p>المتبقي: ${v[2]}</p><button class="btn ${v[3]?'':'o'}" data-act="tog" data-v="${i}">${v[3]?'مفعلة':'موقوفة'}</button></article>`).join('')}</div>`},
+news(){return head('الأخبار والتقارير','السجل التحريري الداخلي')+`<div class="strip">${['مؤكد','معلق','مكتمل','ملغى'].map(s=>`<div><b>${books.filter(b=>b.s==s).length}</b>${s}</div>`).join('')}</div>${role=='admin'?'<h2>خبر جديد</h2><form id="nForm" class="bar"><input name="t" placeholder="العنوان" required><input name="b" placeholder="التفاصيل" required size="36"><button class="btn">نشر الخبر</button></form>':''}${news.map(n=>`<article class="row" style="display:block"><small>${n[0]}</small><h2 style="margin:0">${esc(n[1])}</h2><p>${esc(n[2])}</p></article>`).join('')}`}
+};
+function rows(){const l=books.filter(b=>(role=='admin'||b.a==ME)&&(!st||b.s==st)&&(b.c+b.a+b.id).includes(q.trim()));
+return l.length?`<div class="grid">${l.map(b=>`<article class="file"><span class="id">CASE-${b.id}</span><h2>${esc(b.c)}</h2><p>${esc(b.a)}<br>${b.d}، ${b.t}</p><p>${tag(b.s)}</p>${b.s=='معلق'?`<button class="btn" data-act="set" data-v="${b.id}:مؤكد">تأكيد</button> <button class="btn o" data-act="set" data-v="${b.id}:ملغى">إلغاء</button>`:b.s=='مؤكد'?`<button class="btn" data-act="set" data-v="${b.id}:مكتمل">إنهاء</button>`:''}</article>`).join('')}</div>`:empty('لا توجد ملفات مطابقة.','مسح البحث','clear')}
+const tape=l=>l.length?`<div class="tape">${l.map(b=>`<div><b>${b.t}</b>${esc(b.c)}<br><small>${esc(b.a)}</small><br>${tag(b.s)}</div>`).join('')}</div>`:empty('الشريط خالٍ اليوم.','جدولة موعد','go','sched');
+function strings(){const s=$('#strings');if(!s)return;const R=s.getBoundingClientRect(),w=$('#who').getBoundingClientRect();
+s.innerHTML=[...document.querySelectorAll('[data-pin]')].map(e=>{const r=e.getBoundingClientRect(),right=r.left>w.left,x1=(right?w.right:w.left)-R.left,y1=w.top-R.top+30,x2=(right?r.left:r.right)-R.left,y2=r.top-R.top+40,m=(x1+x2)/2;return`<path d="M${x1} ${y1}Q${m} ${Math.max(y1,y2)+40} ${x2} ${y2}"/><circle cx="${x1}" cy="${y1}" r="6"/><circle cx="${x2}" cy="${y2}" r="6"/>`}).join('')}
+addEventListener('resize',strings);
+const EMPTY={dash:['لا توجد بيانات تشغيلية بعد.','إنشاء أول حجز'],mine:['لا توجد مواعيد لك اليوم.','جدولة موعد'],book:['لا توجد حجوزات بعد.','إنشاء أول حجز'],sched:['لا توجد أوقات متاحة.','عرض الأوقات'],team:['لم يُضف أي مستشار.','إضافة مستشار'],eval:['لا توجد أسئلة.','إضافة سؤال'],pack:['لا توجد باقات أو قسائم.','إنشاء قسيمة'],news:['لا توجد أخبار منشورة.','كتابة أول خبر']};
+function render(){
+const mode=$('#demo').value;
+$('#nav').innerHTML=ADMIN.filter(n=>role=='admin'||ADV.includes(n[0])).map(n=>`<button data-act="go" data-v="${n[0]}" ${view==n[0]?'aria-current="page"':''}>${n[1]}</button>`).join('');
+document.querySelectorAll('[data-act=role]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==role));
+$('#ticker').textContent=(urgent.length?'عاجل: '+urgent.join(' ◆ '):'لا توجد أمور عاجلة')+' ◆ '+news[0][1];
+$('#main').innerHTML=mode=='load'?`<div class="scan" aria-busy="true" aria-label="جاري التحميل">${[40,85,70,95,60,80].map(w=>`<i style="width:${w}%"></i>`).join('')}</div>`:mode=='empty'?head(ADMIN.find(n=>n[0]==view)[1],'معاينة الحالة الفارغة')+empty(EMPTY[view][0],EMPTY[view][1],'fix'):V[view]();
+tick();strings()}
+function tick(){$('#clock').textContent=new Date().toTimeString().slice(0,8);const e=$('#nx');if(!e)return;const b=todays().find(b=>b.a==ME&&(b.s=='مؤكد'||b.s=='معلق')&&new Date(today+'T'+b.t)>new Date());
+if(!b){e.innerHTML='لا توجد جلسات قادمة اليوم.';return}
+const s=Math.floor((new Date(today+'T'+b.t)-Date.now())/1000);
+e.innerHTML=`الجلسة القادمة بعد<b>${pad(s/3600|0)}:${pad((s/60|0)%60)}:${pad(s%60)}</b>${esc(b.c)}، الساعة ${b.t}`}
+let tm;const toast=m=>{$('#toast').textContent=m;clearTimeout(tm);tm=setTimeout(()=>$('#toast').textContent='',2500)};
+const go=v=>{view=v;errs={};$('#demo').value='';render();scrollTo(0,0)};
+function advErrors(f){let ok=true;f.querySelectorAll('.err').forEach(e=>e.remove());
+[['n','اكتب اسم المستشار (3 أحرف على الأقل).',v=>v.length>2],['s','حدد تخصص المستشار.',v=>v],['e','أدخل بريداً صحيحاً مثل name@ramz.example',v=>/^\S+@\S+\.\S+$/.test(v)]].forEach(([k,m,t])=>{const i=f.elements[k],good=t(i.value.trim());i.parentNode.classList.toggle('bad',!good);if(!good){ok=false;i.insertAdjacentHTML('afterend',`<span class="err" role="alert">${m}</span>`)}});return ok}
+const openAdv=()=>{const f=$('#advForm');f.reset();f.querySelectorAll('.err').forEach(e=>e.remove());f.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'));$('#dlg').showModal()};
+const bookErrors=()=>({c:'اكتب اسم الجهة.',k:'اختر نوع الاستشارة.',t:'اختر وقتاً متاحاً.'});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
+if(a=='role'){role=v;q=st='';pick={d:today,t:'',a:ME};go(v=='admin'?'dash':'mine')}
+else if(a=='go')go(v);
+else if(a=='who'){who=v;render()}
+else if(a=='close')$('#dlg').close();
+else if(a=='add')openAdv();
+else if(a=='focus')$('#'+v).focus();
+else if(a=='fix'){if(['dash','mine','book'].includes(view))go('sched');else{go(view);if(view=='team')openAdv();if(view=='eval')$('#nq').focus();if(view=='news'&&$('#nForm'))$('#nForm input').focus();if(view=='pack')toast('اضغط إنشاء قسيمة للبدء')}}
+else if(a=='bookwith'){pick={d:today,t:'',a:v};go('sched')}
+else{
+if(a=='solve'){urgent.splice(v,1);toast('تمت المعالجة')}
+if(a=='clear')q=st='';
+if(a=='set'){const[id,s]=v.split(':');books.find(x=>x.id==id).s=s;toast('حُدثت الحالة: '+s)}
+if(a=='day'){pick.d=v;pick.t=''}
+if(a=='slot'){pick.t=v;delete errs.t;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));return}
+if(a=='grp')grp=v;
+if(a=='delq')groups[grp].splice(v,1);
+if(a=='tog')vouchers[v][3]=!vouchers[v][3];
+if(a=='mkv'){vouchers.push(['RAMZ-'+(100+vouchers.length),'10%',20,true]);toast('أُنشئت القسيمة')}
+render()}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,val=k=>f.elements[k].value.trim();
+if(f.id=='advForm'){if(!advErrors(f))return;advisors.push({n:val('n'),s:val('s'),id:70+advisors.length});$('#dlg').close();toast('حُفظ المستشار');render()}
+if(f.id=='bookForm'){const c=val('c'),k=val('k'),all=bookErrors();errs={};if(!c)errs.c=all.c;if(!k)errs.k=all.k;if(!pick.t)errs.t=all.t;
+if(Object.keys(errs).length){render();const n=$('#bookForm');n.elements.c.value=c;n.elements.k.value=k;return}
+books.push({id:1041+books.length,d:pick.d,t:pick.t,c,a:pick.a,s:'معلق'});pick.t='';q=st='';go('book');toast('سُجل الحجز بانتظار التأكيد')}
+if(f.id=='qForm'){if(!val('t'))return;groups[grp].push([val('t'),+val('m')]);render()}
+if(f.id=='nForm'){if(!val('t')||!val('b'))return;news.unshift([today,val('t'),val('b')]);render();toast('نُشر الخبر')}});
+document.addEventListener('input',e=>{const t=e.target;
+if(t.id=='q'){q=t.value;$('#res').innerHTML=rows()}
+if(t.dataset.mark){groups[grp][t.dataset.mark][1]=+t.value;$('#sum').textContent=groups[grp].reduce((s,x)=>s+x[1],0)}});
+document.addEventListener('change',e=>{const t=e.target;
+if(t.id=='st'){st=t.value;$('#res').innerHTML=rows()}
+if(t.id=='pa'){pick.a=t.value;pick.t='';render()}
+if(t.id=='demo'){if(t.value!='error'){render();return}
+t.value='';if(view=='team'){render();openAdv();advErrors($('#advForm'))}else{view='sched';errs=bookErrors();render()}}});
+setInterval(tick,1000);
+render();
+</script>
+</body>
+</html>
